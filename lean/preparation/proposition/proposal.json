@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work with formal power series in $q$. Put $C(q)=(q;q)_\\infty=\\prod_{j\\ge1}(1-q^j)$, and let $p(t)=[q^t]C(q)^{-1}$ for $t\\ge0$, with $p(t)=0$ for $t<0$. Thus $p(t)$ counts ordinary partitions for $t\\ge0$, and $p(0)=1$.",
+      "id": "ordinary-partitions",
+      "lean_fragment": "noncomputable def mercaSchmidtPartition (t : ℤ) : ℤ :=\n  if 0 ≤ t then\n    ((Nat.Partition.restricted t.toNat (fun _ => True)).card : ℤ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, take the matrix $S_N=(s_{n,k})_{1\\le n,k\\le N}$ given by\n$$\ns_{n,k}=[q^n]\\frac{C(q)q^k}{1-q^{2k+1}}.\n$$\nIts columns come from multiplying the unweighted Lambert series $\\sum_{k\\ge1}a_k q^k/(1-q^{2k+1})$ by $C(q)$.",
+      "id": "forward-lambert-coefficients",
+      "lean_fragment": "noncomputable def mercaSchmidtLambertEntry (n k : ℕ) : ℤ :=\n  if k ≤ n then\n    ∑ r ∈ Finset.range ((n - k) / (2 * k + 1) + 1),\n      PowerSeries.coeff (n - k - r * (2 * k + 1)) (PowerSeries.pentagonalSeries ℤ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $S_N$ is lower triangular with diagonal entries $1$, the $(n,k)$ entry of $S_N^{-1}$ is independent of $N\\ge n$ for $1\\le k\\le n$. Denote it by $s^{(-1)}_{n,k}$.",
+      "id": "leading-block-inverse",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k ≤ n →\n    (∑ j ∈ Finset.Icc k n,\n        mercaSchmidtLambertEntry n j * mercaSchmidtPrintedInverse j k) =\n      (if n = k then (1 : ℤ) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Merca and Schmidt conjectured that for every pair of integers $1\\le k\\le n$, the inverse entry satisfies",
+      "id": "universal-index-domain",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ k → k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\ns^{(-1)}_{n,k}={}&p(n-k)\n -\\sum_{\\substack{1\\le i\\le n\\\\2i+1\\mid n-i}}\n    p\\!\\left(\\frac{n-i}{2i+1}-k\\right)\\\\",
+      "id": "baseline-and-subtracted-sum",
+      "lean_fragment": "mercaSchmidtPartition ((n : ℤ) - (k : ℤ))\n    - (∑ i ∈ Finset.Icc 1 n,\n        mercaSchmidtGatedPartition k ((n : ℤ) - (i : ℤ)) (2 * (i : ℤ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " &+\\sum_{m=2}^{n}\n    \\sum_{\\substack{1\\le i\\le n\\\\ A_m(2i+1)\\mid n-A_m i-B_m}}\n    p\\!\\left(\\frac{n-A_m i-B_m}{A_m(2i+1)}-k\\right).",
+      "id": "added-double-sum",
+      "lean_fragment": "+ (∑ m ∈ Finset.Icc 2 n,\n        let a := mercaSchmidtPartition ((m : ℤ) + 1)\n        let b := mercaSchmidtPartition ((m : ℤ) - 1)\n        ∑ i ∈ Finset.Icc 1 n,\n          mercaSchmidtGatedPartition k ((n : ℤ) - a * (i : ℤ) - b) (a * (2 * (i : ℤ) + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each sum includes only terms satisfying its displayed divisibility condition. An empty sum is zero.",
+      "id": "divisibility-and-empty-sums",
+      "lean_fragment": "noncomputable def mercaSchmidtGatedPartition (k : ℕ) (numerator denominator : ℤ) : ℤ :=\n  if numerator % denominator = 0 then\n    mercaSchmidtPartition (numerator / denominator - (k : ℤ))\n  else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc15120ee8b55ae8ebfd819b8f49e91c266b0087",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the printed formula by two independent divisibility sums and tests that its lower triangular array is a right inverse on every finite leading block.",
+      "credit": "Mircea Merca and Maxie D. Schmidt proposed equation (5) in Remark 2.7 of arXiv:1712.00611v1. TrureTuring Issue #37525 records the written refutation and credits the candidate and independent recalculation separately.",
+      "motivation": "Multiplying the shifted Lambert series by the Euler product gives a unitriangular coefficient transformation. The conjecture asks for the entries of its inverse in terms of ordinary partitions.",
+      "statement": "Let $A_m=p(m+1)$ and $B_m=p(m-1)$. Merca and Schmidt conjectured that for every pair of integers $1\\le k\\le n$, the inverse entry satisfies\n$$\n\\begin{aligned}\ns^{(-1)}_{n,k}={}&p(n-k)\n -\\sum_{\\substack{1\\le i\\le n\\\\2i+1\\mid n-i}}\n    p\\!\\left(\\frac{n-i}{2i+1}-k\\right)\\\\\n &+\\sum_{m=2}^{n}\n    \\sum_{\\substack{1\\le i\\le n\\\\ A_m(2i+1)\\mid n-A_m i-B_m}}\n    p\\!\\left(\\frac{n-A_m i-B_m}{A_m(2i+1)}-k\\right).\n\\end{aligned}\n$$\n\nEach sum includes only terms satisfying its displayed divisibility condition. An empty sum is zero.",
+      "title": "Merca–Schmidt’s Conjecture on the Degenerate Lambert-Series Inverse"
+    },
+    "zh": {
+      "contribution": "Lean 用两个独立的整除条件表达式 (5) 的求和，并用所有有限前导方阵上的右逆等式刻画整条逆元公式。",
+      "credit": "Mircea Merca 与 Maxie D. Schmidt 在 arXiv:1712.00611v1 的注 2.7 提出式 (5)。TrureTuring Issue #37525 记录书面否证，档案分别注明反例候选与独立复算的归属。",
+      "motivation": "移位 Lambert 级数乘以 Euler 乘积后形成对角元为一的下三角系数变换。原文尝试用普通整数分拆数表示其逆矩阵元。",
+      "statement": "令 $A_m=p(m+1)$、$B_m=p(m-1)$。Merca 和 Schmidt 猜想，对每一对满足 $1\\le k\\le n$ 的整数，逆矩阵元素满足\n$$\n\\begin{aligned}\ns^{(-1)}_{n,k}={}&p(n-k)\n -\\sum_{\\substack{1\\le i\\le n\\\\2i+1\\mid n-i}}\n    p\\!\\left(\\frac{n-i}{2i+1}-k\\right)\\\\\n &+\\sum_{m=2}^{n}\n    \\sum_{\\substack{1\\le i\\le n\\\\ A_m(2i+1)\\mid n-A_m i-B_m}}\n    p\\!\\left(\\frac{n-A_m i-B_m}{A_m(2i+1)}-k\\right).\n\\end{aligned}\n$$\n\n每个求和只计入满足所示整除条件的项。空和取零。",
+      "title": "Merca–Schmidt 的退化 Lambert 级数逆矩阵猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085003-CE66-MercaSchmidtDegenerateLambertInverse",
+  "review_scope": {
+    "boundary_cases": "The domain includes the first column and diagonal. The forward entries vanish above the diagonal, p(0) is one, negative partition arguments give zero, and the m-sum at n=1 is empty.",
+    "correspondence": {
+      "conclusion": "The conjecture gives an equality for every lower triangular inverse entry. The frozen Lean proposition requires S_N R_N=I for the same candidate entries on each leading block.",
+      "correspondence": "Expansion of a geometric Lambert column yields the Lean coefficient sum. Since each S_N is unitriangular over the integers, the product condition uniquely identifies its inverse.",
+      "definitions": "The forward entries are coefficients of Euler’s product times the kth Lambert column. The candidate inverse entries use the ordinary partition function, extended by zero to negative indices.",
+      "hypotheses": "The row and column are positive with k≤n. Each correction is included only under its own divisibility condition, with the outer index in the second sum starting at two.",
+      "reviewer": "site-review-IpInvLjZvT9kYNgSqd1RrET9BcxU0JihgHxDVd0xDsM",
+      "scope": "The target is the unweighted conjecture as printed. The d-weighted analogue, the varying-alpha correction questions and the separate Section 5.3 conjecture have their own source locations.",
+      "source_statement": "Remark 2.7 on printed page 9 poses equation (5) as an experimental conjecture for the inverse associated with the unweighted Lambert series on page 8."
+    },
+    "dependencies": "Euler’s pentagonal theorem identifies the coefficient series. Geometric expansion and unitriangular inversion connect the forward definition to the matrix encoding. No upstream Lean import occurs in the target.",
+    "domains": "Coefficient degrees and matrix indices use naturals where applicable. Partition arguments, divisibility moduli, signed numerators and matrix entries use integers.",
+    "nonvacuity": "Every positive size supplies an invertible leading block, and n=k=1 satisfies the index guards. The two divisibility tests also allow terms with nonzero partition counts.",
+    "preparer": "site-publication-fc15120ee8b55ae8ebfd819b8f49e91c266b0087",
+    "reviewer": "site-review-IpInvLjZvT9kYNgSqd1RrET9BcxU0JihgHxDVd0xDsM",
+    "source_sha256": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689",
+    "target_digest": "1a6e812c9fd43ed01afce9d5d24ab6bc2f29e595a905b72530c2accae8509201"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mircea Merca",
+      "Maxie D. Schmidt"
+    ],
+    "locator": "arXiv:1712.00611v1, Remark 2.7, equation (5), p. 9. The unweighted series and its factorization are on pp. 7–8.",
+    "path": "README.md",
+    "prior_credit": "Mircea Merca and Maxie D. Schmidt pose equation (5) in Remark 2.7. TrureTuring Issue #37525 documents a written refutation: the inverse entry at (58,1) equals 613,767 and the printed expression equals 613,766. The pinned dossier credits the candidate to a GPT Pro search and the independent recalculation to the coordinator. It credits classical Möbius inversion and earlier Merca–Schmidt factorization theorems for the mechanism giving a corrected formula on the full unweighted domain.",
+    "revision": "fc15120ee8b55ae8ebfd819b8f49e91c266b0087",
+    "sha256": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689"
+  },
+  "source_digest": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689",
+  "sources": {
+    "README.md": {
+      "sha256": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Ordinary partition numbers, with zero assigned to negative indices. -/\nnoncomputable def mercaSchmidtPartition (t : ℤ) : ℤ :=\n  if 0 ≤ t then\n    ((Nat.Partition.restricted t.toNat (fun _ => True)).card : ℤ)\n  else 0\n\n/-- Coefficients of the Euler product times the individual Lambert columns. -/\nnoncomputable def mercaSchmidtLambertEntry (n k : ℕ) : ℤ :=\n  if k ≤ n then\n    ∑ r ∈ Finset.range ((n - k) / (2 * k + 1) + 1),\n      PowerSeries.coeff (n - k - r * (2 * k + 1)) (PowerSeries.pentagonalSeries ℤ)\n  else 0\n\n/-- A term of equation (5) contributes only when its quotient is an integer. -/\nnoncomputable def mercaSchmidtGatedPartition (k : ℕ) (numerator denominator : ℤ) : ℤ :=\n  if numerator % denominator = 0 then\n    mercaSchmidtPartition (numerator / denominator - (k : ℤ))\n  else 0\n\n/-- The printed right-hand side of equation (5). -/\nnoncomputable def mercaSchmidtPrintedInverse (n k : ℕ) : ℤ :=\n  mercaSchmidtPartition ((n : ℤ) - (k : ℤ))\n    - (∑ i ∈ Finset.Icc 1 n,\n        mercaSchmidtGatedPartition k ((n : ℤ) - (i : ℤ)) (2 * (i : ℤ) + 1))\n    + (∑ m ∈ Finset.Icc 2 n,\n        let a := mercaSchmidtPartition ((m : ℤ) + 1)\n        let b := mercaSchmidtPartition ((m : ℤ) - 1)\n        ∑ i ∈ Finset.Icc 1 n,\n          mercaSchmidtGatedPartition k ((n : ℤ) - a * (i : ℤ) - b) (a * (2 * (i : ℤ) + 1)))\n\n/-- The conjectured entries, extended by zero above the diagonal, give a right inverse. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k ≤ n →\n    (∑ j ∈ Finset.Icc k n,\n        mercaSchmidtLambertEntry n j * mercaSchmidtPrintedInverse j k) =\n      (if n = k then (1 : ℤ) else 0)\n",
+    "state": "preparing",
+    "target_digest": "1a6e812c9fd43ed01afce9d5d24ab6bc2f29e595a905b72530c2accae8509201"
+  },
+  "target_id": "proposition"
+}

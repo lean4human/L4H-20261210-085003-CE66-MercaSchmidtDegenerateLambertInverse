@@ -24,6 +24,30 @@
           "value": "该恒等式尝试用普通分拆数和两个带整除条件的求和表示移位 Lambert 系数矩阵的每一个逆矩阵元。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes the first column and diagonal. The forward entries vanish above the diagonal, p(0) is one, negative partition arguments give zero, and the m-sum at n=1 is empty.",
+        "correspondence": {
+          "conclusion": "The conjecture gives an equality for every lower triangular inverse entry. The frozen Lean proposition requires S_N R_N=I for the same candidate entries on each leading block.",
+          "correspondence": "Expansion of a geometric Lambert column yields the Lean coefficient sum. Since each S_N is unitriangular over the integers, the product condition uniquely identifies its inverse.",
+          "definitions": "The forward entries are coefficients of Euler’s product times the kth Lambert column. The candidate inverse entries use the ordinary partition function, extended by zero to negative indices.",
+          "hypotheses": "The row and column are positive with k≤n. Each correction is included only under its own divisibility condition, with the outer index in the second sum starting at two.",
+          "reviewer": "site-review-IpInvLjZvT9kYNgSqd1RrET9BcxU0JihgHxDVd0xDsM",
+          "scope": "The target is the unweighted conjecture as printed. The d-weighted analogue, the varying-alpha correction questions and the separate Section 5.3 conjecture have their own source locations.",
+          "source_statement": "Remark 2.7 on printed page 9 poses equation (5) as an experimental conjecture for the inverse associated with the unweighted Lambert series on page 8."
+        },
+        "dependencies": "Euler’s pentagonal theorem identifies the coefficient series. Geometric expansion and unitriangular inversion connect the forward definition to the matrix encoding. No upstream Lean import occurs in the target.",
+        "domains": "Coefficient degrees and matrix indices use naturals where applicable. Partition arguments, divisibility moduli, signed numerators and matrix entries use integers.",
+        "evidence": {
+          "audit_sha256": "272749572d083c489dc3186d7b0dd5e671ccb654c105f0c47b6d1770d5d06931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "384e7a0d891f73705d0c06c93d7c60554b95f2c4616f25aed14e1937ac64512c"
+        },
+        "nonvacuity": "Every positive size supplies an invertible leading block, and n=k=1 satisfies the index guards. The two divisibility tests also allow terms with nonzero partition counts.",
+        "preparer": "site-publication-fc15120ee8b55ae8ebfd819b8f49e91c266b0087",
+        "reviewer": "site-review-IpInvLjZvT9kYNgSqd1RrET9BcxU0JihgHxDVd0xDsM",
+        "source_sha256": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689",
+        "target_digest": "1a6e812c9fd43ed01afce9d5d24ab6bc2f29e595a905b72530c2accae8509201"
+      },
       "source": {
         "authors": [
           "Mircea Merca",
@@ -35,7 +59,7 @@
         "revision": "fc15120ee8b55ae8ebfd819b8f49e91c266b0087",
         "sha256": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a6e812c9fd43ed01afce9d5d24ab6bc2f29e595a905b72530c2accae8509201"
     }
   }

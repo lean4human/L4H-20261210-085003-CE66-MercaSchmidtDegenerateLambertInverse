@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the empty partition gives cardinality one. The negative branch returns zero before any conversion to a natural number.",
+      "clause": "ordinary-partitions",
+      "conclusion": "The definition yields the coefficient of the reciprocal Euler product at each nonnegative degree and yields zero at negative degrees.",
+      "definitions": "For nonnegative arguments, unrestricted partitions are counted by the cardinality of Nat.Partition.restricted with the predicate True. In the reciprocal Euler product, geometric factors count the same choices of part multiplicities.",
+      "dependencies": "This correspondence uses unrestricted integer partitions and the formal Euler product. The dossier cites an upstream reciprocal-series identity over the rationals as related evidence.",
+      "hypotheses": "The branch 0 ≤ t guards the conversion t.toNat, so the natural index represents the same integer whenever the partition count is taken.",
+      "nonvacuity": "The empty partition witnesses the zero-degree coefficient, and the partition into ones exists at each positive degree.",
+      "quantifiers": "The partition function is specified for every integer argument, including all arguments produced by exact division and subsequent subtraction.",
+      "scope_and_credit": "The ordinary partition function is classical and is used with the convention in the frozen statement of Merca and Schmidt’s formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Above the diagonal the least degree k exceeds n, giving zero. At n=k only r=0 appears and the constant coefficient of C(q) is one.",
+      "clause": "forward-lambert-coefficients",
+      "conclusion": "The finite coefficient sum is precisely the kth column of multiplication by C(q) followed by coefficient extraction at degree n.",
+      "definitions": "Expanding the formal geometric series for the kth Lambert column gives coefficients of the Euler product at degrees n−k−r(2k+1). Lean uses the pentagonal series for those Euler-product coefficients.",
+      "dependencies": "The column identity uses Euler’s pentagonal theorem and expansion of the reciprocal of 1−q^(2k+1) as a geometric series in formal q.",
+      "hypotheses": "The branch k ≤ n permits natural subtraction. The range bound gives r(2k+1) ≤ n−k, so no coefficient index in that branch is truncated.",
+      "nonvacuity": "For N=1 the leading matrix is the one-by-one identity. The same coefficient extraction supplies diagonal ones at every leading size.",
+      "quantifiers": "Each positive leading size N uses the same coefficients at positions 1 ≤ n,k ≤ N. The forward coefficient formula applies to every such pair.",
+      "scope_and_credit": "Figure 2.1 and Remark 2.7 on pages 7–8 supply the unweighted L_a(1,0,2,1;q) with Euler factor C(q).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Leading-block inverses agree by triangular substitution. Product entries above the diagonal vanish, and the diagonal sum contains only j=n.",
+      "clause": "leading-block-inverse",
+      "conclusion": "The sum over k ≤ j ≤ n is the (n,k) entry of S_N R_N. The stated Kronecker delta is equivalent to equality with the unique inverse on every finite leading block.",
+      "definitions": "The paper’s inverse entries are taken in the compatible inverses of finite leading blocks. Lean evaluates the product S_N R_N with R_N built from the displayed candidate entries.",
+      "dependencies": "Triangular support and constant term one come from the unweighted forward coefficient definition. Finite triangular inversion with unit diagonal supplies uniqueness.",
+      "hypotheses": "The forward and candidate matrices are lower triangular, the latter by setting its above-diagonal entries to zero. The forward matrix has diagonal one and is invertible over the integers.",
+      "nonvacuity": "The forward matrix is unitriangular for every positive N, so the inverse is always defined. The test includes the nonempty case n=k=1.",
+      "quantifiers": "Every pair of positive indices with k ≤ n appears in the product test. For any fixed leading size N, precisely those lower triangular entries with n ≤ N are required.",
+      "scope_and_credit": "The right-inverse product is an equivalent formal encoding of the unweighted entry conjecture in Remark 2.7, equation (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes k=1 and n=k, including (1,1). Entries above the diagonal and indices with k=0 lie outside the quantified lower triangle.",
+      "clause": "universal-index-domain",
+      "conclusion": "For every admitted pair the Lean target imposes the matrix-product equality equivalent to the printed equality of inverse entries.",
+      "definitions": "The integer indices n and k identify the row and column of the same lower triangular inverse. Lean expresses their positive domain by two implications.",
+      "dependencies": "This quantifier identification uses the natural representation of positive integers and the stable finite leading-block interpretation of inverse entries.",
+      "hypotheses": "The first guard enforces a positive column and the second guard forces the row to be at least that column, hence positive too.",
+      "nonvacuity": "The guards hold at (1,1) and at arbitrary positive diagonal positions. The universal claim has no parameter assumptions beyond its index domain.",
+      "quantifiers": "The proposition ranges over all ordered pairs of integers with 1 ≤ k ≤ n. On this domain each pair is represented uniquely by the two Lean naturals.",
+      "scope_and_credit": "The quantifiers attach to Merca and Schmidt’s original equation (5) in the unweighted case with parameters (1,0,2,1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=n the quotient is zero and the partition argument is −k. In particular the first correction has zero contribution at n=k=1.",
+      "clause": "baseline-and-subtracted-sum",
+      "conclusion": "The cardinality term is the baseline and the gated sum is subtracted, matching the sign and all indices in the first line of equation (5).",
+      "definitions": "The baseline is p(n−k). The first correction uses numerator n−i and denominator 2i+1 and subtracts k after exact integer division.",
+      "dependencies": "The baseline and each admitted summand depend on the ordinary partition definition, including its convention for negative arguments.",
+      "hypotheses": "The denominator is positive because i≥1. The remainder-zero test is equivalent to the printed n congruent to i modulo 2i+1.",
+      "nonvacuity": "The guard can hold with a nonzero summand, for instance n=4, i=1, k=1 gives quotient one and the partition number p(0).",
+      "quantifiers": "For each admissible n,k the index i runs through the inclusive interval from 1 to n, with the first congruence applied separately to each term.",
+      "scope_and_credit": "This is the unweighted subtracted term printed by Merca and Schmidt. The weighted formula assigns a power of d to its summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer interval is empty at n=1. A negative numerator can still pass the divisibility test and then gives a negative partition index with value zero.",
+      "clause": "added-double-sum",
+      "conclusion": "The added double sum uses the quotient of those two integers and then subtracts k inside p. Its sign, bounds and two shifts agree with equation (5).",
+      "definitions": "The local variables a and b equal A_m=p(m+1) and B_m=p(m−1). The helper takes numerator n−A_m i−B_m and denominator A_m(2i+1).",
+      "dependencies": "This part requires both ordinary partition shifts and the integer gating helper. Integer subtraction preserves the sign of n−A_m i−B_m.",
+      "hypotheses": "For m≥2 the partition into ones shows A_m>0. Hence the modulus is positive, and divisibility by it is exactly the second printed congruence.",
+      "nonvacuity": "At m=2 and i=1 the modulus is nine. With n=13 and k=1 the numerator is nine and the admitted summand is p(0)=1.",
+      "quantifiers": "The outer index is m=2 through n and the inner index is i=1 through n. Each pair has its own second congruence test.",
+      "scope_and_credit": "This is the additive term in the original unweighted conjecture. The adjacent weighted conjecture introduces d and a polynomial correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A divisible negative numerator gives an exact negative quotient and thus zero after subtracting positive k. The empty m-sum occurs at n=1.",
+      "clause": "divisibility-and-empty-sums",
+      "conclusion": "Rejected terms contribute zero and admitted terms equal the printed partition value. Summation over an empty finite index set gives zero.",
+      "definitions": "For nonzero denominator, integer remainder zero is the divisibility predicate. Lean represents a restricted sum as a sum of terms with zero assigned outside the restriction.",
+      "dependencies": "The equivalence uses integer remainder and quotient semantics, positivity of the moduli, and the zero convention for negative partition arguments.",
+      "hypotheses": "Both moduli are positive on their respective summation intervals, and every accepted division is exact in the integers.",
+      "nonvacuity": "Each guard admits data. The first guard admits i=n, and the second admits (n,m,i)=(13,2,1) with a positive quotient.",
+      "quantifiers": "Each occurrence of the helper is evaluated for its own numerator and denominator at a permitted index or pair of indices.",
+      "scope_and_credit": "The two restrictions express the two distinct Iverson indicators in Remark 2.7, with their meaning explained in the footnote to equation (5).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "384e7a0d891f73705d0c06c93d7c60554b95f2c4616f25aed14e1937ac64512c",
+  "repository": "lean4human/L4H-20261210-085003-CE66-MercaSchmidtDegenerateLambertInverse",
+  "reviewer_operation": "site-review-IpInvLjZvT9kYNgSqd1RrET9BcxU0JihgHxDVd0xDsM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the Euler factor and partition convention, the unweighted forward matrix and its stable inverse entries, the full positive lower triangular index domain, and all three terms of equation (5) with both Iverson guards. The Lean definitions preserve these terms over the integers, and the product test with the unitriangular forward matrix is equivalent to the proposed inverse-entry equality. The written counterexample concerns this same conjecture and is later evidence about its truth value.",
+  "source_digest": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689",
+  "target_id": "proposition"
+}
