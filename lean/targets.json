@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085003-CE66-MercaSchmidtDegenerateLambertInverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_m=p(m+1)$ and $B_m=p(m-1)$. Merca and Schmidt conjectured that for every pair of integers $1\\le k\\le n$, the inverse entry satisfies\n$$\n\\begin{aligned}\ns^{(-1)}_{n,k}={}&p(n-k)\n -\\sum_{\\substack{1\\le i\\le n\\\\2i+1\\mid n-i}}\n    p\\!\\left(\\frac{n-i}{2i+1}-k\\right)\\\\\n &+\\sum_{m=2}^{n}\n    \\sum_{\\substack{1\\le i\\le n\\\\ A_m(2i+1)\\mid n-A_m i-B_m}}\n    p\\!\\left(\\frac{n-A_m i-B_m}{A_m(2i+1)}-k\\right).\n\\end{aligned}\n$$\n\nEach sum includes only terms satisfying its displayed divisibility condition. An empty sum is zero.",
+          "title": "Merca–Schmidt’s Conjecture on the Degenerate Lambert-Series Inverse",
+          "value": "The proposed identity expresses every entry of the inverse of a shifted Lambert coefficient matrix in terms of ordinary partition numbers and two divisibility sums."
+        },
+        "zh": {
+          "statement": "令 $A_m=p(m+1)$、$B_m=p(m-1)$。Merca 和 Schmidt 猜想，对每一对满足 $1\\le k\\le n$ 的整数，逆矩阵元素满足\n$$\n\\begin{aligned}\ns^{(-1)}_{n,k}={}&p(n-k)\n -\\sum_{\\substack{1\\le i\\le n\\\\2i+1\\mid n-i}}\n    p\\!\\left(\\frac{n-i}{2i+1}-k\\right)\\\\\n &+\\sum_{m=2}^{n}\n    \\sum_{\\substack{1\\le i\\le n\\\\ A_m(2i+1)\\mid n-A_m i-B_m}}\n    p\\!\\left(\\frac{n-A_m i-B_m}{A_m(2i+1)}-k\\right).\n\\end{aligned}\n$$\n\n每个求和只计入满足所示整除条件的项。空和取零。",
+          "title": "Merca–Schmidt 的退化 Lambert 级数逆矩阵猜想",
+          "value": "该恒等式尝试用普通分拆数和两个带整除条件的求和表示移位 Lambert 系数矩阵的每一个逆矩阵元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mircea Merca",
+          "Maxie D. Schmidt"
+        ],
+        "locator": "arXiv:1712.00611v1, Remark 2.7, equation (5), p. 9. The unweighted series and its factorization are on pp. 7–8.",
+        "path": "README.md",
+        "prior_credit": "Mircea Merca and Maxie D. Schmidt pose equation (5) in Remark 2.7. TrureTuring Issue #37525 documents a written refutation: the inverse entry at (58,1) equals 613,767 and the printed expression equals 613,766. The pinned dossier credits the candidate to a GPT Pro search and the independent recalculation to the coordinator. It credits classical Möbius inversion and earlier Merca–Schmidt factorization theorems for the mechanism giving a corrected formula on the full unweighted domain.",
+        "revision": "fc15120ee8b55ae8ebfd819b8f49e91c266b0087",
+        "sha256": "9dec029a1ae35212456447b6506be75f5c5c8c0717d59eb64e808c0151702689"
+      },
+      "state": "preparing",
+      "target_digest": "1a6e812c9fd43ed01afce9d5d24ab6bc2f29e595a905b72530c2accae8509201"
+    }
+  }
 }
